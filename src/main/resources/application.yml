@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: mailbox
+  datasource:
+    url: ${MAIL_PG_URL}
+    username: ${MAIL_PG_USER}
+    password: ${MAIL_PG_PASS}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
